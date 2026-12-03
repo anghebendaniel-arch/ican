@@ -1,15 +1,179 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iCan</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iCan: hábitos e tarefas</title>
+<meta name="description" content="Hábitos diários e lista de tarefas para sua rotina. Sem anúncios, sem cadastro. App para Android.">
+<meta property="og:title" content="iCan: Hábitos, Rotina, Tarefas">
+<meta property="og:description" content="Hábitos diários e lista de tarefas para sua rotina. Sem anúncios, sem cadastro.">
+<meta property="og:image" content="https://anghebendaniel-arch.github.io/ican/img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
 <script src="analytics.js"></script>
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#0B2B2C;background:#F4FAF9;line-height:1.5}h1{color:#0F766E}a{color:#0F766E}footer{margin-top:32px;padding-top:8px;border-top:1px solid #CFE3E1;font-size:14px;color:#3F6162}footer:empty{display:none}footer button{background:none;border:0;padding:0;font:inherit;color:#0F766E;text-decoration:underline;cursor:pointer}</style></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"iCan: Hábitos, Rotina, Tarefas","operatingSystem":"Android 8.0 ou mais novo","applicationCategory":"LifestyleApplication","description":"Hábitos diários e lista de tarefas para sua rotina. Sem anúncios, sem cadastro.","author":{"@type":"Person","name":"Daniel A. Mariano"},"downloadUrl":"https://play.google.com/store/apps/details?id=app.ican.habitos","inLanguage":"pt-BR"}</script>
+<style>
+/* VOICE: claro e próximo, como a ficha da Play; frases curtas.
+   IDEA: a vitrine do app, com o próprio celular mostrando o dia.
+   PICTURE: telas reais do iCan num aparelho, na faixa verde do ícone.
+   COLOUR and TYPE: verde-petróleo do ícone, menta de apoio, âmbar da bolinha; Nunito, a letra do app.
+   LAYOUT: faixa de abertura, 3 benefícios alternados, lista de recursos, perguntas, chamada final e rodapé. */
+@font-face{font-family:Nunito;src:url(fontes/Nunito-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fontes/Nunito-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#F4FAF9,#0B1D1C);--ink:light-dark(#0B2B2C,#E3F3F0);--sub:light-dark(#3F6162,#A7C8C4);--card:light-dark(#FFFFFF,#12302E);--line:light-dark(#CFE3E1,#24504C);--verde:#0F766E;--fundo:#0E3A37;--menta:#5EEAD4;--ambar:#FBBF24;--link:light-dark(#0F766E,#5EEAD4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--link)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+.selo-play{display:inline-block}.selo-play img{display:block;height:84px;width:auto}
+@media(max-width:600px){.selo-play img{height:72px}}
+.aparelho{border-radius:34px;padding:9px;background:#0A2422;box-shadow:0 24px 48px -16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}.aparelho img{display:block;width:100%;height:auto;border-radius:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
-<h1>iCan</h1>
-<p>App pessoal de hábitos e produtividade para Android, feito por Daniel A. Mariano e usado por ele, pela família e por amigos.</p>
-<p>Os dados ficam no seu aparelho. Entrar com a conta Google é opcional e serve para o backup no seu próprio Google Drive.</p>
-<p><a href="https://play.google.com/store/apps/details?id=app.ican.habitos">Baixar na Google Play</a></p>
-<p><a href="privacidade.html">Política de privacidade</a></p>
-<p>Contato: ican.app.contato@gmail.com</p>
+
+<style>
+.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:var(--fundo);color:#fff}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:22px}.marca img{width:36px;height:36px}
+.topo nav{display:flex;gap:18px;flex-wrap:wrap}.topo nav a{color:#CFF7EF;text-decoration:none;font-size:16px;padding:10px 0}
+@media(max-width:600px){.topo nav a:not(.baixar){display:none}}
+</style>
+<header class="topo">
+  <a class="marca" href="#"><img src="img/icone.png" alt="">iCan</a>
+  <nav><a href="#recursos">Recursos</a><a href="#perguntas">Perguntas</a><a class="baixar" href="https://play.google.com/store/apps/details?id=app.ican.habitos">Baixar</a></nav>
+</header>
+
+<style>
+.abertura{background:linear-gradient(115deg,#0E3A37 0%,#0F5C56 55%,#0F766E 100%);color:#fff}
+.abertura .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.abertura h1{font-size:clamp(34px,5vw,52px)}
+.abertura p{font-size:19px;color:#D5F5EF;max-width:34em;margin:18px 0 26px}
+.pontos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:#99F6E4;font-size:16px}
+.pontos li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ambar);margin-right:8px;vertical-align:middle}
+.dupla{position:relative;max-width:440px;margin-inline:auto;width:100%}
+.dupla .frente{position:relative;width:72%;margin-left:auto;transform:rotate(3deg)}
+.dupla .tras{position:absolute;left:0;top:9%;width:62%;transform:rotate(-6deg);opacity:.95}
+@media(max-width:760px){.abertura .wrap{grid-template-columns:minmax(0,1fr)}.dupla{max-width:360px}}
+</style>
+<section class="band abertura">
+  <div class="wrap">
+    <div>
+      <h1>Hábitos diários e lista de tarefas para sua rotina</h1>
+      <p>Os hábitos e as tarefas do dia numa tela só. Marque o que fez, veja o que falta para fechar o dia e acompanhe sua constância.</p>
+      <a class="selo-play" href="https://play.google.com/store/apps/details?id=app.ican.habitos"><img src="https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="646" height="250"></a>
+      <ul class="pontos"><li>Sem anúncios</li><li>Sem cadastro</li><li>Funciona sem internet</li><li>Android 8 ou mais novo</li></ul>
+    </div>
+    <div class="dupla">
+      <div class="aparelho tras"><img src="img/constancia.webp" alt="Calendário de um hábito com as metas do mês" width="720" height="1559"></div>
+      <div class="aparelho frente"><img src="img/hoje.webp" alt="Tela Hoje do iCan com os hábitos do dia e as tarefas de hoje" width="720" height="1559"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.beneficio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:center}
+.beneficio+.beneficio{padding-top:0}
+.beneficio .aparelho{max-width:300px;margin-inline:auto;width:100%}
+.beneficio h2{font-size:clamp(28px,3.6vw,40px);color:var(--ink)}
+.beneficio p{color:var(--sub);max-width:32em;margin:14px 0 0}
+.beneficio .ex{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:16px}
+.beneficio.inv .texto{order:2}
+@media(max-width:760px){.beneficio .wrap{grid-template-columns:minmax(0,1fr)}.beneficio.inv .texto{order:0}.beneficio .aparelho{max-width:260px}}
+</style>
+<section class="band beneficio" id="recursos">
+  <div class="wrap">
+    <div class="texto">
+      <h2>Escreva ou fale, e o prazo entra sozinho</h2>
+      <p>Digite a tarefa do jeito que você falaria. O iCan entende o dia, a hora, a repetição e o lembrete, e tira isso do título. Se preferir, dite pelo microfone, no app ou no widget.</p>
+      <span class="ex">"Ligar para o banco amanhã 3 da tarde" → amanhã, 15:00, com lembrete</span>
+    </div>
+    <div class="aparelho"><img src="img/entrada.webp" alt="Nova tarefa em que amanhã 3 da tarde vira prazo e lembrete" width="720" height="1559" loading="lazy"></div>
+  </div>
+</section>
+<section class="band beneficio inv">
+  <div class="wrap">
+    <div class="texto">
+      <h2>Listas, subtarefas e lista de compras</h2>
+      <p>Separe em Casa, Trabalho ou do jeito que quiser. Cada tarefa pode ter itens que você marca um por um, como a lista do mercado, e a tela Todas as tarefas junta tudo por lista.</p>
+    </div>
+    <div class="aparelho"><img src="img/tarefas.webp" alt="Todas as tarefas agrupadas por lista, com uma lista de compras aberta" width="720" height="1559" loading="lazy"></div>
+  </div>
+</section>
+<section class="band beneficio">
+  <div class="wrap">
+    <div class="texto">
+      <h2>Veja sua constância no mês e no ano</h2>
+      <p>Cada hábito tem o calendário do mês, a grade do ano, a taxa de conclusão e as sequências. Dá para registrar um dia que passou e pular um período sem perder a sequência.</p>
+    </div>
+    <div class="aparelho"><img src="img/constancia.webp" alt="Calendário do mês de um hábito com as metas batidas e a taxa de conclusão" width="720" height="1559" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+.recursos{background:var(--card);border-block:1px solid var(--line)}
+.recursos h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 32px;margin:0;padding:0;list-style:none}
+.grade h3{font-size:19px;margin-bottom:4px}.grade p{margin:0;color:var(--sub);font-size:16px}
+.grade svg{width:30px;height:30px;color:var(--verde);margin-bottom:8px}
+</style>
+<section class="band recursos">
+  <div class="wrap">
+    <h2>E tudo isso também</h2>
+    <ul class="grade">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg><h3>Hábito do seu jeito</h3><p>Contar (água, páginas, minutos), reduzir, parar (com o tempo sem recair), humor e peso.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><h3>Marcado sozinho</h3><p>Passos, sono e outros dados do Health Connect preenchem os hábitos que você escolher.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><h3>Widget na tela inicial</h3><p>Marque tarefas e itens, crie uma nova pelo "+" ou dite pelo microfone, sem abrir o app.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><h3>Lembretes</h3><p>Avisos na hora certa para hábitos e tarefas, criados no próprio celular.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg><h3>Medalhas e níveis</h3><p>Pontos e medalhas a cada avanço, para manter o ritmo.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><h3>Backup no seu Drive</h3><p>Opcional: uma cópia numa pasta do app no seu Google Drive, que só você acessa.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h3>Tema escuro</h3><p>Para usar à noite sem ofuscar.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Seus dados no celular</h3><p>Sem servidor do desenvolvedor e sem conta. Funciona sem internet.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.perguntas h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:20px}
+.perguntas .wrap{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px;list-style-position:outside}
+summary:focus-visible{outline:3px solid var(--menta);outline-offset:3px;border-radius:6px}
+details p{margin:0 0 16px;color:var(--sub)}
+</style>
+<section class="band perguntas" id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details open><summary>O iCan tem anúncios?</summary><p>Não. O app não mostra anúncios.</p></details>
+    <details><summary>Quanto custa?</summary><p>Nada. O iCan não cobra para baixar nem para usar, e não tem assinatura.</p></details>
+    <details><summary>Preciso criar conta?</summary><p>Não. Você abre o app e começa. Entrar com a conta Google é opcional e serve só para o backup no seu próprio Google Drive.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Sim. Hábitos, tarefas e lembretes ficam gravados no celular e funcionam offline.</p></details>
+    <details><summary>Onde ficam meus dados?</summary><p>No seu celular e, se você ligar o backup, numa pasta do app no seu Google Drive. O desenvolvedor não tem acesso a eles. Os detalhes estão na <a href="privacidade.html">política de privacidade</a>.</p></details>
+    <details><summary>Funciona no iPhone?</summary><p>Ainda não. O iCan é para Android 8 ou mais novo.</p></details>
+    <details><summary>Como mando uma sugestão?</summary><p>Pelo app, em Configurações › Enviar feedback, ou pelo e-mail <a href="mailto:ican.app.contato@gmail.com">ican.app.contato@gmail.com</a>.</p></details>
+  </div>
+</section>
+
+<style>
+.chamada{background:var(--fundo);color:#fff;text-align:center}
+.chamada h2{font-size:clamp(28px,3.6vw,40px)}.chamada p{color:#CFF7EF;margin:12px 0 24px}
+.rodape{padding:24px max(5vw,16px) 32px;font-size:15px;color:var(--sub)}
+.rodape .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.rodape a{padding:8px 0;display:inline-block}
+footer#aviso-analytics{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px) 24px;font-size:14px;color:var(--sub)}footer#aviso-analytics:empty{display:none}
+footer#aviso-analytics button{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+</style>
+<section class="band chamada">
+  <h2>Comece pelo dia de hoje</h2>
+  <p>Escolha um dos modelos prontos ou crie seus hábitos do zero.</p>
+  <a class="selo-play" href="https://play.google.com/store/apps/details?id=app.ican.habitos"><img src="https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="646" height="250"></a>
+</section>
+<div class="rodape"><div class="wrap">
+  <span>iCan, feito por Daniel A. Mariano, no Brasil</span>
+  <span><a href="privacidade.html">Política de privacidade</a> · Contato: ican.app.contato@gmail.com</span>
+</div></div>
 <footer id="aviso-analytics"></footer>
-</body></html>
+</body>
+</html>
